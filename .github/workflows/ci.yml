@@ -8,6 +8,34 @@ permissions:
   contents: read
 
 jobs:
+  macos:
+    name: macOS build and CLI (no Docker)
+    runs-on: macos-15
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Bootstrap Maven Wrapper
+        run: |
+          for delay in 5 15 30; do
+            if ./mvnw --version; then exit 0; fi
+            echo "Wrapper startup failed. Retrying in ${delay}s."
+            sleep "$delay"
+          done
+          ./mvnw --version
+      - name: Compile, run unit tests and package
+        run: ./mvnw -B -ntp clean package
+      - name: Check CLI without a database
+        run: |
+          ./bin/migrationguard --help
+          test "$(java -jar target/migrationguard.jar --version)" = 'MigrationGuard v0.1.0'
+
   verify:
     runs-on: ubuntu-24.04
     strategy:
@@ -37,9 +65,12 @@ jobs:
       - name: Check packaged CLI
         run: |
           ./bin/migrationguard --help
-          java -jar target/migrationguard.jar --version
+          test "$(java -jar target/migrationguard.jar --version)" = 'MigrationGuard v0.1.0'
           jar tf target/migrationguard.jar > target/jar-entries.txt
           grep -Fxq 'META-INF/LICENSE' target/jar-entries.txt
+          grep -Fxq 'META-INF/THIRD_PARTY_NOTICES.md' target/jar-entries.txt
+          grep -Fxq 'META-INF/upstream/logback.txt' target/jar-entries.txt
+          test "$(grep -c '^META-INF/third-party/.*/FastDoubleParser-LICENSE$' target/jar-entries.txt)" -eq 2
           grep -q '^META-INF/third-party/.*LICENSE' target/jar-entries.txt
           java -jar target/migrationguard.jar validate --baseline examples/baseline/schema.sql --migrations examples/valid-migrations --postgres-version ${{ matrix.postgres }}
           code=0
