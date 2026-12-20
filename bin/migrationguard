@@ -2,6 +2,9 @@
 set -eu
 root=$(CDPATH= cd -P "$(dirname "$0")/.." && pwd)
 jar="$root/target/migrationguard.jar"
+if [ -f "$root/lib/migrationguard-0.1.0.jar" ]; then
+    jar="$root/lib/migrationguard-0.1.0.jar"
+fi
 if [ ! -f "$jar" ]; then
     echo 'Build MigrationGuard with ./mvnw clean package from the repository root first.' >&2
     exit 2

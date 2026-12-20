@@ -1,6 +1,16 @@
 # MigrationGuard development status
 
-**0.1.0-SNAPSHOT** — Development snapshot. No published release.
+**0.1.0** — Initial source-only release. Build from the tag using the [installation guide](installation.md).
+
+## Candidate verification
+
+The Windows Java 21 clean build passed 63 unit and 7 PostgreSQL 16 tests with 297/323 lines covered. The executable reported `MigrationGuard v0.1.0`. Valid SQL exited 0, rollback exited 1 with SQLState 23502 and a passing retry, missing input exited 2 and the privileged Ryuk guard exited 3. Exit 4 is covered by an injected unit failure. JSON, container cleanup and the new SHA-256 sidecar were checked. The JAR includes the [inventory](THIRD_PARTY_NOTICES.md), eight supplemental files and 26 per-artifact resources.
+
+For hosted candidate results consult the release PR checks. The [main run before preparation](https://github.com/AFSALPC/migrationguard/actions/runs/50593941683) passed all four database jobs. macOS CI covers the build and CLI only.
+
+See [byte comparisons](REPRODUCIBLE_BUILDS.md) and [release readiness](releases/v0.1.0-readiness.md) for the distribution rehearsal, SBOM and pending decisions.
+
+## Initial implementation audit
 
 ## Completed
 
@@ -17,7 +27,7 @@
 - [x] Configure GitHub Actions and Dependabot. Parse YAML locally and review pinned actions.
 - [x] Review source, examples, help, documentation links and community files.
 
-## Local verification
+### Local verification
 
 Verification on 2026-12-20 used Windows 11, Microsoft JDK 21.0.7, Maven 3.9.16, Git 2.47.1.windows.2 and Docker Desktop engine 29.2.1. The default shell was Java 17. The build selected JDK 21 per process.
 
@@ -61,16 +71,13 @@ The additional employee example raised SQLState `23514` for `employees_hours_per
 
 ## Known limitations
 
-- Native macOS remains unverified. Linux packaging and CLI examples ran on Ubuntu CI.
+- Native macOS Docker integration remains unverified. Linux packaging and CLI examples ran on Ubuntu CI.
 - Trusted, memory-sized SQL only. The transaction preflight is lexical and assumes standard-conforming strings. No client meta-commands or autocommit-only operations.
 - Timeouts do not bound Docker image pulls or the entire process. See [configuration](configuration.md).
 - Shade reports overlapping manifests and FastDoubleParser metadata. The JAR embeds the repository license at `META-INF/LICENSE` and preserves separate copies of dependency notices at `META-INF/third-party/`. Both FastDoubleParser license entries are retained there. Review dependencies that do not supply license resources before redistribution.
 
-## Pending before release
+## Remaining work
 
-- [ ] Verify the exact release candidate on all four PostgreSQL majors. The [initial PR matrix](https://github.com/AFSALPC/migrationguard/actions/runs/50567983204) passed 70 tests per job.
-- [ ] Smoke-test native macOS.
-- [ ] Review dependency notices, private disclosure channels and release packaging.
-- [ ] Agree on the 0.1.0 release scope before tagging or publishing.
+Review binary redistribution terms before any separate binary release. Check the next Maven Dependabot run and record native macOS Docker results when available. See the [release procedure](releases/PROCEDURE.md).
 
 See [proposed issues](GITHUB_ISSUES.md) and the [roadmap](../ROADMAP.md) for subsequent work.

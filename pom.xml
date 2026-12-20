@@ -4,7 +4,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>io.github.afsalpc</groupId>
     <artifactId>migrationguard</artifactId>
-    <version>0.1.0-SNAPSHOT</version>
+    <version>0.1.0</version>
     <name>MigrationGuard</name>
     <description>Validate SQL migrations in a disposable PostgreSQL container.</description>
     <url>https://github.com/AFSALPC/migrationguard</url>
@@ -23,6 +23,7 @@
 
     <properties>
         <maven.compiler.release>21</maven.compiler.release>
+        <project.build.outputTimestamp>2026-12-20T07:13:18Z</project.build.outputTimestamp>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <surefire.version>3.5.6</surefire.version>
         <mockito.version>5.25.0</mockito.version>
@@ -87,6 +88,16 @@
             <resource>
                 <directory>src/main/resources</directory>
                 <filtering>true</filtering>
+                <includes><include>version.properties</include></includes>
+            </resource>
+            <resource>
+                <directory>src/main/resources</directory>
+                <excludes><exclude>version.properties</exclude></excludes>
+            </resource>
+            <resource>
+                <directory>docs</directory>
+                <targetPath>META-INF</targetPath>
+                <includes><include>THIRD_PARTY_NOTICES.md</include></includes>
             </resource>
         </resources>
         <plugins>
@@ -110,6 +121,31 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-jar-plugin</artifactId>
                 <version>3.5.0</version>
+                <configuration>
+                    <!-- Avoid platform-dependent generated pom.properties. -->
+                    <archive><addMavenDescriptor>false</addMavenDescriptor></archive>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.cyclonedx</groupId>
+                <artifactId>cyclonedx-maven-plugin</artifactId>
+                <version>2.9.3</version>
+                <configuration>
+                    <projectType>application</projectType>
+                    <schemaVersion>1.6</schemaVersion>
+                    <outputFormat>json</outputFormat>
+                    <outputName>migrationguard-${project.version}-sbom</outputName>
+                    <includeTestScope>false</includeTestScope>
+                    <includeProvidedScope>false</includeProvidedScope>
+                    <includeSystemScope>false</includeSystemScope>
+                    <includeBomSerialNumber>false</includeBomSerialNumber>
+                </configuration>
+                <executions>
+                    <execution>
+                        <phase>verify</phase>
+                        <goals><goal>makeBom</goal></goals>
+                    </execution>
+                </executions>
             </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>

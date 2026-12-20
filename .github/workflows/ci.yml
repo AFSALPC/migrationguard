@@ -8,6 +8,34 @@ permissions:
   contents: read
 
 jobs:
+  macos:
+    name: macOS build and CLI (no Docker)
+    runs-on: macos-15
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Bootstrap Maven Wrapper
+        run: |
+          for delay in 5 15 30; do
+            if ./mvnw --version; then exit 0; fi
+            echo "Wrapper startup failed. Retrying in ${delay}s."
+            sleep "$delay"
+          done
+          ./mvnw --version
+      - name: Compile, run unit tests and package
+        run: ./mvnw -B -ntp clean package
+      - name: Check CLI without a database
+        run: |
+          ./bin/migrationguard --help
+          test "$(java -jar target/migrationguard.jar --version)" = 'MigrationGuard v0.1.0'
+
   verify:
     runs-on: ubuntu-24.04
     strategy:
@@ -37,15 +65,35 @@ jobs:
       - name: Check packaged CLI
         run: |
           ./bin/migrationguard --help
-          java -jar target/migrationguard.jar --version
+          test "$(java -jar target/migrationguard.jar --version)" = 'MigrationGuard v0.1.0'
           jar tf target/migrationguard.jar > target/jar-entries.txt
           grep -Fxq 'META-INF/LICENSE' target/jar-entries.txt
+          grep -Fxq 'META-INF/THIRD_PARTY_NOTICES.md' target/jar-entries.txt
+          grep -Fxq 'META-INF/upstream/logback.txt' target/jar-entries.txt
+          test "$(grep -c '^META-INF/third-party/.*/FastDoubleParser-LICENSE$' target/jar-entries.txt)" -eq 2
           grep -q '^META-INF/third-party/.*LICENSE' target/jar-entries.txt
           java -jar target/migrationguard.jar validate --baseline examples/baseline/schema.sql --migrations examples/valid-migrations --postgres-version ${{ matrix.postgres }}
           code=0
           java -jar target/migrationguard.jar validate --baseline examples/baseline/schema.sql --migrations examples/invalid-migrations/rollback --postgres-version ${{ matrix.postgres }} --format json > target/rollback.json || code=$?
           test "$code" -eq 1
           jq -e '.status == "FAILED" and .failed == 1 and .passed == 1 and .migrations[0].sqlState == "23502" and .migrations[1].status == "PASSED"' target/rollback.json
+      - name: Test extracted distribution and checksums
+        if: matrix.postgres == 16
+        run: |
+          python3 scripts/package_release.py
+          cd target/assets
+          sha256sum --check SHA256SUMS.txt
+          unzip -t migrationguard-0.1.0-notices.zip
+          dest="$RUNNER_TEMP/MigrationGuard candidate"
+          unzip -q migrationguard-0.1.0.zip -d "$dest"
+          cmp migrationguard-0.1.0.jar "$dest/lib/migrationguard-0.1.0.jar"
+          cd "$dest"
+          ./bin/migrationguard --version
+          ./bin/migrationguard validate --baseline examples/baseline/schema.sql --migrations examples/valid-migrations
+          code=0
+          ./bin/migrationguard validate --baseline examples/baseline/schema.sql --migrations examples/invalid-migrations/rollback --format json --output report.json || code=$?
+          test "$code" -eq 1
+          jq -e '.migrations[0].sqlState == "23502" and .migrations[1].status == "PASSED"' report.json
       - name: Generate and verify SHA-256
         if: matrix.postgres == 16
         working-directory: target
