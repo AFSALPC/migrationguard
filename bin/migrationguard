@@ -1,0 +1,12 @@
+#!/bin/sh
+set -eu
+root=$(CDPATH= cd -P "$(dirname "$0")/.." && pwd)
+jar="$root/target/migrationguard.jar"
+if [ ! -f "$jar" ]; then
+    echo 'Build MigrationGuard with ./mvnw clean package from the repository root first.' >&2
+    exit 2
+fi
+if [ -n "${JAVA_HOME:-}" ]; then
+    exec "$JAVA_HOME/bin/java" -jar "$jar" "$@"
+fi
+exec java -jar "$jar" "$@"
