@@ -4,9 +4,11 @@
 
 ## Candidate verification
 
-The Windows Java 21 clean build passed 63 unit and 7 PostgreSQL 16 tests with 297/323 lines covered. The executable reported `MigrationGuard v0.1.0`. Valid SQL exited 0, rollback exited 1 with SQLState 23502 and a passing retry, missing input exited 2 and the privileged Ryuk guard exited 3. Exit 4 is covered by an injected unit failure. JSON, container cleanup and the new SHA-256 sidecar were checked. The JAR includes the [inventory](THIRD_PARTY_NOTICES.md), five supplemental files and 26 per-artifact resources.
+The Windows Java 21 clean build passed 63 unit and 7 PostgreSQL 16 tests with 297/323 lines covered. The executable reported `MigrationGuard v0.1.0`. Valid SQL exited 0, rollback exited 1 with SQLState 23502 and a passing retry, missing input exited 2 and the privileged Ryuk guard exited 3. Exit 4 is covered by an injected unit failure. JSON, container cleanup and the new SHA-256 sidecar were checked. The JAR includes the [inventory](THIRD_PARTY_NOTICES.md), eight supplemental files and 26 per-artifact resources.
 
 For hosted candidate results consult the release PR checks. The [main run before preparation](https://github.com/AFSALPC/migrationguard/actions/runs/50593941683) passed all four database jobs. macOS CI covers the build and CLI only.
+
+See [byte comparisons](REPRODUCIBLE_BUILDS.md) and [release readiness](releases/v0.1.0-readiness.md) for the distribution rehearsal, SBOM and pending decisions.
 
 ## Initial implementation audit
 
