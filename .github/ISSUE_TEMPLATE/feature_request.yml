@@ -1,0 +1,22 @@
+name: Feature request
+description: Propose an improvement to migration validation
+title: "[Feature] "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What migration problem do you need to solve?
+      description: Explain your workflow and current workaround without sharing private data.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Proposed behavior
+      description: Include an example command, expected output and how to test it.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives and compatibility considerations
