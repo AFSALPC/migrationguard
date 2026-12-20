@@ -1,0 +1,323 @@
+---
+import Layout from "../Layout.astro";
+import {
+    ArrowRight,
+    ArrowUpRight,
+    Box,
+    FileCode,
+    Undo2,
+    ScanSearch,
+    Braces,
+    Workflow,
+    Files,
+    Database,
+    Terminal,
+    ClipboardCheck,
+    Trash,
+    CircleCheck,
+    CircleX,
+    Copy,
+    Check,
+    GitFork,
+    ChevronRight,
+} from "@lucide/astro";
+import { doc, repo, start } from "../lib";
+import { Code } from "astro:components";
+
+const features = [
+    [
+        Box,
+        "Disposable PostgreSQL containers",
+        "Start a fresh database for each run. Testcontainers handles startup and cleanup.",
+        "architecture",
+    ],
+    [
+        FileCode,
+        "Migration execution testing",
+        "Apply real SQL in numeric order against an optional baseline schema.",
+        "migration-naming",
+    ],
+    [
+        Undo2,
+        "Transaction rollback",
+        "Roll back a failed file while keeping earlier commits available to the next script.",
+        "transaction-rollback",
+    ],
+    [
+        ScanSearch,
+        "SQLState error reporting",
+        "Trace failures to a PostgreSQL error code, column or constraint.",
+        "postgresql-errors",
+    ],
+    [
+        Braces,
+        "JSON reports",
+        "Capture per-file outcomes, durations and diagnostics in a structured report.",
+        "json-reporting",
+    ],
+    [
+        Workflow,
+        "CI/CD integration",
+        "Use predictable exit codes to stop a pipeline when validation fails.",
+        "github-actions",
+    ],
+] as const;
+const flow = [
+    [Files, "Provide SQL files", "Baseline and migrations"],
+    [Database, "Start PostgreSQL", "Disposable container"],
+    [Terminal, "Execute SQL", "One transaction per file"],
+    [ClipboardCheck, "Generate a report", "Console or JSON"],
+    [Trash, "Clean up", "Remove temporary resources"],
+] as const;
+const cmd = "java -jar target/migrationguard.jar validate";
+const args = "--baseline examples/baseline/schema.sql";
+const path = "--migrations examples/";
+const good = path + "valid-migrations";
+const bad = path + "invalid-migrations/rollback";
+const platforms = ["Windows PowerShell", "Linux", "macOS"];
+const steps = (windows: boolean) =>
+    [
+        "git clone " + repo + ".git",
+        "cd migrationguard",
+        "git checkout v0.1.0",
+        windows ? ".\\mvnw.cmd clean package" : "./mvnw clean package",
+        "java -jar target/migrationguard.jar --version",
+        cmd + " " + args + " " + good,
+    ].join("\n");
+---
+
+<Layout
+    title="MigrationGuard | PostgreSQL Migration Testing CLI"
+    description="Test PostgreSQL database migrations in disposable Docker containers before deployment with MigrationGuard, an open-source Java CLI built for developers and CI/CD."
+>
+    <section class="hero">
+        <div class="wrap hero-grid">
+            <div class="intro">
+                <a class="badge" href={repo + "/releases/tag/v0.1.0"}>
+                    <span></span>v0.1.0 <i></i> Source release <ChevronRight size={14} />
+                </a>
+                <h1>
+                    Test your migrations before they reach <em>production.</em>
+                </h1>
+                <p>
+                    Validate PostgreSQL migrations in disposable Docker containers. Catch SQL
+                    errors, constraint violations and migration failures before deployment.
+                </p>
+                <div class="actions">
+                    <a class="btn primary" href={start}>
+                        Get Started <ArrowRight size={18} />
+                    </a>
+                    <a class="btn" href={repo}>
+                        <GitFork size={18} /> View on GitHub
+                    </a>
+                </div>
+            </div>
+            <div class="terminal-wrap">
+                <div class="terminal" data-tabs>
+                    <div class="bar">
+                        <div aria-hidden="true">
+                            <i></i>
+                            <i></i>
+                            <i></i>
+                        </div>
+                        <span>
+                            <Terminal size={15} /> migrationguard
+                        </span>
+                        <small>Demo</small>
+                    </div>
+                    <div role="tablist" aria-label="Recorded scenarios">
+                        {["Successful migration", "Failed migration"].map((title, i) => (
+                            <button
+                                role="tab"
+                                id={"scenario-" + i}
+                                aria-selected={i === 0}
+                                aria-controls={"output-" + i}
+                            >
+                                {i ? <CircleX size={15} /> : <CircleCheck size={15} />} {title}
+                            </button>
+                        ))}
+                    </div>
+                    {[good, bad].map((files, i) => (
+                        <div
+                            class="screen"
+                            role="tabpanel"
+                            id={"output-" + i}
+                            aria-labelledby={"scenario-" + i}
+                            hidden={i === 1}
+                        >
+                            <div class="cmd">
+                                <button
+                                    class="copy"
+                                    data-copy={[cmd, args, files].join(" ")}
+                                    aria-label="Copy example command"
+                                >
+                                    <Copy size={16} />
+                                </button>
+                                <b>$</b> {cmd} \<br />
+                                <span>{args} \</span>
+                                <br />
+                                <span>{files}</span>
+                            </div>
+                            <div class="log">
+                                MigrationGuard v0.1.0
+                                <br />
+                                Database: PostgreSQL 16
+                            </div>
+                            {i === 0 ? (
+                                <div class="log">
+                                    <b>[PASS]</b> schema.sql
+                                    <br />
+                                    <b>[PASS]</b> V001__employee_email.sql
+                                    <br />
+                                    <b>[PASS]</b> V002__add_support.sql
+                                    <br />
+                                    <b>[PASS]</b> V10__employee_label.sql
+                                </div>
+                            ) : (
+                                <div class="log">
+                                    <b>[PASS]</b> schema.sql
+                                    <br />
+                                    <strong>[FAIL]</strong> V1__rollback.sql
+                                    <br />
+                                    <strong>SQLState: 23502</strong> · NOT NULL violation
+                                    <br />
+                                    <b>[PASS]</b> V2__retry_onboarding.sql
+                                </div>
+                            )}
+                            <div class:list={["result", { failed: i }]}>
+                                {i ? <CircleX size={17} /> : <CircleCheck size={17} />}
+                                {i ? "Validation failed." : "Validation passed."}
+                                <small>Exit {i}</small>
+                            </div>
+                        </div>
+                    ))}
+                </div>
+                <p class="caption">Simulated CLI output · No SQL runs in your browser</p>
+            </div>
+        </div>
+    </section>
+    <section class="wrap block-section" id="features">
+        <div class="eyebrow">Features</div>
+        <h2>What MigrationGuard checks</h2>
+        <div class="features">
+            {features.map(([Icon, title, text, id]) => (
+                <a href={doc(id)}>
+                    <Icon size={25} />
+                    <h3>
+                        {title}
+                        <ArrowUpRight size={15} />
+                    </h3>
+                    <p>{text}</p>
+                </a>
+            ))}
+        </div>
+    </section>
+    <section class="tint">
+        <div class="wrap block-section">
+            <div class="eyebrow">Workflow</div>
+            <h2>How it works</h2>
+            <ol class="flow">
+                {flow.map(([Icon, title, detail], i) => (
+                    <li>
+                        <div>
+                            <Icon size={22} /> 0{i + 1}
+                        </div>
+                        <h3>{title}</h3>
+                        <p>{detail}</p>
+                    </li>
+                ))}
+            </ol>
+            <a class="text-link" href={doc("architecture")}>
+                Explore the architecture <ArrowRight size={16} />
+            </a>
+        </div>
+    </section>
+    <section class="wrap block-section split" id="quick-start">
+        <div>
+            <div class="eyebrow">Quick start</div>
+            <h2>Run your first check</h2>
+            <p>Build v0.1.0 from source and validate the included employee migrations.</p>
+            <ul>
+                {["JDK 21", "Docker with Linux containers", "Git for cloning the repository"].map(
+                    (item) => (
+                        <li>
+                            <Check size={17} />
+                            {item}
+                        </li>
+                    ),
+                )}
+            </ul>
+            <a href={doc("installation")} class="text-link">
+                Installation guide <ArrowRight size={16} />
+            </a>
+        </div>
+        <div class="quick" data-tabs>
+            <div role="tablist" aria-label="Operating system">
+                {platforms.map((name, i) => (
+                    <button
+                        role="tab"
+                        id={"os-" + i}
+                        aria-selected={i === 0}
+                        aria-controls={"commands-" + i}
+                    >
+                        {name}
+                    </button>
+                ))}
+            </div>
+            {platforms.map((_, i) => (
+                <div
+                    role="tabpanel"
+                    id={"commands-" + i}
+                    aria-labelledby={"os-" + i}
+                    hidden={i !== 0}
+                >
+                    <Code
+                        code={steps(i === 0)}
+                        lang={i === 0 ? "powershell" : "bash"}
+                        theme="github-dark"
+                    />
+                </div>
+            ))}
+        </div>
+    </section>
+    <section class="tint">
+        <div class="wrap block-section split">
+            <div>
+                <div class="eyebrow">Compatibility</div>
+                <h2>Verified environments</h2>
+                <p>Native macOS Docker integration has not yet been verified.</p>
+            </div>
+            <dl class="compat">
+                {[
+                    ["PostgreSQL", "15, 16 (default), 17, 18"],
+                    ["Java", "21"],
+                    ["Windows and Ubuntu", "Build, CLI and Docker validation"],
+                    ["macOS", "Build, unit tests and CLI"],
+                ].map(([term, value]) => (
+                    <div>
+                        <dt>{term}</dt>
+                        <dd>{value}</dd>
+                    </div>
+                ))}
+            </dl>
+        </div>
+    </section>
+    <section class="wrap block-section open">
+        <div class="eyebrow">Open source</div>
+        <h2>Explore the project</h2>
+        <div class="flex flex-wrap gap-x-6 gap-y-3">
+            {[
+                ["GitHub repository", repo],
+                ["Latest release", repo + "/releases/latest"],
+                ["Report an issue", repo + "/issues/new/choose"],
+                ["Contribution guide", doc("contributing")],
+                ["Roadmap", doc("roadmap")],
+            ].map(([label, url]) => (
+                <a class="text-link" href={url}>
+                    {label}
+                    <ArrowUpRight size={16} />
+                </a>
+            ))}
+        </div>
+    </section>
+</Layout>

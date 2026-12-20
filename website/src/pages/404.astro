@@ -1,0 +1,24 @@
+---
+import Layout from "../Layout.astro";
+import { base, start } from "../lib";
+---
+
+<Layout
+    title="Page not found | MigrationGuard"
+    description="Return to the MigrationGuard homepage or follow the getting started guide."
+    active="404"
+>
+    <section class="wrap block-section">
+        <span class="eyebrow">404</span>
+        <h1>Page not found</h1>
+        <p>Try searching the docs or start with the installation guide.</p>
+        <div class="actions">
+            <a class="btn primary" href={base}>
+                Home
+            </a>
+            <a class="btn" href={start}>
+                Getting started
+            </a>
+        </div>
+    </section>
+</Layout>
