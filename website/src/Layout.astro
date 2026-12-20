@@ -1,0 +1,154 @@
+---
+import { Search, Menu, Sun, Moon, ArrowUp, ArrowUpRight, X } from "@lucide/astro";
+import { getImage } from "astro:assets";
+import logo from "../../docs/assets/logo.png";
+import { base, doc, repo, start } from "./lib";
+import "./style.css";
+interface Props {
+    title: string;
+    description: string;
+    active?: string;
+}
+const { title, description, active = "" } = Astro.props;
+const icon = await getImage({ src: logo, width: 100, format: "webp", quality: 94 });
+const canonical = new URL(active === "404" ? base + "404.html" : Astro.url.pathname, Astro.site).href;
+const links = [
+    ["Documentation", doc("introduction")],
+    ["Examples", doc("successful-migration")],
+    ["Changelog", doc("changelog")],
+];
+const meta = {
+    "@context": "https://schema.org",
+    "@type": active ? "TechArticle" : "SoftwareApplication",
+    name: title,
+    url: canonical,
+    description,
+    ...(!active && {
+        applicationCategory: "DeveloperApplication",
+        softwareVersion: "0.1.0",
+        operatingSystem: "Windows, Linux, macOS",
+        license: repo + "/blob/main/LICENSE",
+    }),
+};
+---
+
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>{title}</title>
+        <meta name="description" content={description} />
+        <link rel="canonical" href={canonical} />
+        <link rel="icon" href={icon.src} />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:type" content={active ? "article" : "website"} />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:image" content={new URL(base + "social-preview.png", Astro.site).href} />
+        <meta
+            property="og:image:alt"
+            content="MigrationGuard — Test your migrations before they reach production."
+        />
+        <meta name="twitter:card" content="summary_large_image" />
+        {active === "404" ? (
+            <meta name="robots" content="noindex" />
+        ) : (
+            <script type="application/ld+json" set:html={JSON.stringify(meta)}></script>
+        )}
+        <script is:inline>
+            try {
+                document.documentElement.dataset.theme =
+                    localStorage.getItem("mg-theme") ||
+                    (matchMedia("(prefers-color-scheme:dark)").matches ? "dark" : "light");
+            } catch {}
+        </script>
+    </head>
+    <body id="top">
+        <a class="skip" href="#main">
+            Skip to content
+        </a>
+        <header class="site">
+            <div class="wrap flex items-center">
+                <a class="brand" href={base}>
+                    <img src={icon.src} width="38" height="38" alt="MigrationGuard logo" />
+                    MigrationGuard
+                </a>
+                <nav aria-label="Primary" id="nav">
+                    {links.map(([label, url]) => (
+                        <a aria-current={active === label ? "page" : undefined} href={url}>
+                            {label}
+                        </a>
+                    ))}
+                    <a href={repo}>
+                        GitHub <ArrowUpRight size={15} />
+                    </a>
+                </nav>
+                <div class="tools flex items-center">
+                    <button
+                        class="search-button"
+                        aria-label="Search documentation"
+                        aria-haspopup="dialog"
+                    >
+                        <Search size={17} />
+                        <span>Search docs</span>
+                        <kbd>Ctrl K</kbd>
+                    </button>
+                    <button class="square theme" aria-label="Toggle dark mode">
+                        <Sun class="sun" />
+                        <Moon class="moon" />
+                    </button>
+                    <button
+                        class="square menu"
+                        aria-controls="nav"
+                        aria-expanded="false"
+                        aria-label="Toggle navigation"
+                    >
+                        <Menu />
+                    </button>
+                </div>
+            </div>
+        </header>
+        <main id="main">
+            <slot />
+        </main>
+        <footer>
+            <div class="wrap">
+                <div>
+                    <a class="brand" href={base}>
+                        <img src={icon.src} width="34" height="34" alt="MigrationGuard logo" />
+                        MigrationGuard
+                    </a>
+                    <p>Test your migrations before they reach production.</p>
+                </div>
+                <nav aria-label="Footer">
+                    <a href={start}>Getting started</a>
+                    <a href={doc("cli-reference")}>CLI reference</a>
+                    <a href={repo}>GitHub</a>
+                    <a href={repo + "/blob/main/LICENSE"}>Apache 2.0</a>
+                </nav>
+                <small>
+                    Maintained by <a href="https://github.com/AFSALPC">Afsal PC</a>
+                </small>
+                <a href="#top" class="inline-flex items-center gap-2">
+                    Back to top <ArrowUp size={15} />
+                </a>
+            </div>
+        </footer>
+        <dialog id="search" aria-label="Search documentation" data-url={base + "search.json"}>
+            <div class="flex items-center gap-3">
+                <Search size={20} />
+                <input
+                    type="search"
+                    aria-label="Search by keyword"
+                    placeholder="Search documentation…"
+                />
+                <button class="square" aria-label="Close search">
+                    <X />
+                </button>
+            </div>
+            <div id="results" aria-live="polite"></div>
+        </dialog>
+        <script src="./client.ts"></script>
+    </body>
+</html>

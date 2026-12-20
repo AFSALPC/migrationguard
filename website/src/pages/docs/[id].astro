@@ -1,0 +1,87 @@
+---
+import { render, type CollectionEntry } from "astro:content";
+import { ChevronRight, ChevronLeft, PanelLeft, List, Pencil } from "@lucide/astro";
+import Layout from "../../Layout.astro";
+import { pages, repo, doc } from "../../lib";
+export async function getStaticPaths() {
+    return (await pages()).map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+interface Props {
+    entry: CollectionEntry<"docs">;
+}
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+const toc = headings.filter((h) => h.depth === 2);
+const all = await pages();
+const { title, description, group, order, source } = entry.data;
+const active =
+    entry.id === "changelog" ? "Changelog" : group === "Examples" ? "Examples" : "Documentation";
+---
+
+<Layout title={title + " | MigrationGuard Docs"} description={description} active={active}>
+    <div class="docs wrap">
+        <button class="drawer-trigger" aria-controls="sidebar" aria-expanded="false">
+            <PanelLeft size={17} /> Browse docs
+        </button>
+        <aside id="sidebar" aria-label="Documentation navigation">
+            <a class="index-title" href={doc("introduction")}>
+                Documentation <small>v0.1.0</small>
+            </a>
+            {[...new Set(all.map((p) => p.data.group))].map((name) => (
+                <details open>
+                    <summary>{name}</summary>
+                    {all
+                        .filter((p) => p.data.group === name)
+                        .map((p) => (
+                            <a
+                                href={doc(p.id)}
+                                aria-current={p.id === entry.id ? "page" : undefined}
+                            >
+                                {p.data.title}
+                            </a>
+                        ))}
+                </details>
+            ))}
+        </aside>
+        <div class="reading">
+            <nav class="crumb" aria-label="Breadcrumb">
+                <a href={doc("introduction")}>Docs</a>
+                <ChevronRight size={14} />
+                {group}
+                <ChevronRight size={14} />
+                <span>{title}</span>
+            </nav>
+            <article class="prose">
+                <h1>{title}</h1>
+                <Content />
+            </article>
+            <a class="edit" href={repo + "/edit/main/" + source}>
+                <Pencil size={14} /> Edit on GitHub
+            </a>
+            <nav class="pager" aria-label="Adjacent pages">
+                {[all[order - 1], all[order + 1]].map(
+                    (p, i) =>
+                        p && (
+                            <a class={i ? "next" : ""} href={doc(p.id)}>
+                                <small>{i ? "Next" : "Previous"}</small>
+                                {i === 0 && <ChevronLeft size={15} />} {p.data.title}{" "}
+                                {i === 1 && <ChevronRight size={15} />}
+                            </a>
+                        ),
+                )}
+            </nav>
+        </div>
+        <aside class="toc">
+            {toc.length > 0 && (
+                <>
+                    <strong>
+                        <List size={15} /> On this page
+                    </strong>
+                    {toc.map((h) => (
+                        <a href={"#" + h.slug}>{h.text}</a>
+                    ))}
+                </>
+            )}
+        </aside>
+    </div>
+</Layout>

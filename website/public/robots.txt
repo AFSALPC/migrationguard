@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /migrationguard/
+Sitemap: https://afsalpc.github.io/migrationguard/sitemap-index.xml

@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.astro/
+.env*
+*.log
+.lighthouse*
+reports/
+generated/
+public/*-license.txt
+public/social-preview.png
+screenshots/
