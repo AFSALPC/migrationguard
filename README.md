@@ -17,12 +17,12 @@
 </p>
 
 <p align="center">
-  <a href="#quick-start">Quick&nbsp;Start</a> ·
-  <a href="#installation">Installation</a> ·
-  <a href="#documentation">Documentation</a> ·
-  <a href="examples/README.md">Examples</a> ·
-  <a href="https://github.com/AFSALPC/migrationguard/releases">Releases</a> ·
-  <a href="#contributing">Contributing</a>
+  <a href="https://afsalpc.github.io/migrationguard/">Website</a> ·
+  <a href="https://afsalpc.github.io/migrationguard/docs/introduction/">Documentation</a> ·
+  <a href="https://afsalpc.github.io/migrationguard/docs/getting-started/">Getting&nbsp;Started</a> ·
+  <a href="https://afsalpc.github.io/migrationguard/docs/successful-migration/">Examples</a> ·
+  <a href="https://github.com/AFSALPC/migrationguard/releases">GitHub&nbsp;Releases</a> ·
+  <a href="https://afsalpc.github.io/migrationguard/docs/contributing/">Contributing</a>
 </p>
 
 Run a PostgreSQL migration against a fresh database before it reaches deployment. MigrationGuard starts a disposable Docker container, applies your baseline and ordered SQL files, and returns a CI-friendly exit code.
@@ -266,6 +266,8 @@ A fresh database only models the supplied baseline. Production data, extensions,
 Check `java -version`, `docker version` and the migration filenames first. On Windows, select a Linux container engine. For timeout, permission and report path errors, see [troubleshooting](docs/troubleshooting.md).
 
 ## Documentation
+
+Browse the [official documentation](https://afsalpc.github.io/migrationguard/docs/introduction/) or jump to [Quick start](#quick-start) and [Installation](#installation) in this README.
 
 [Commands](#command-reference) · [Failure example](#reproduce-a-failure) · [JSON](#json-reporting) · [CI/CD](#cicd-and-exit-codes)
 
