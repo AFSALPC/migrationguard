@@ -24,6 +24,14 @@ jobs:
           distribution: temurin
           java-version: '21'
           cache: maven
+      - name: Bootstrap Maven Wrapper
+        run: |
+          for delay in 5 15 30; do
+            if ./mvnw --version; then exit 0; fi
+            echo "Wrapper startup failed. Retrying in ${delay}s."
+            sleep "$delay"
+          done
+          ./mvnw --version
       - name: Run unit tests, PostgreSQL integration tests and coverage checks
         run: ./mvnw -B -ntp clean verify -Dtest.postgres.major=${{ matrix.postgres }}
       - name: Check packaged CLI
