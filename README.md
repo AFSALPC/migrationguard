@@ -1,11 +1,29 @@
-# MigrationGuard
+<p align="center">
+  <img src="docs/assets/logo.png" alt="MigrationGuard Logo" width="140">
+</p>
 
-**Test your migrations before they reach production.**
+<h1 align="center">MigrationGuard</h1>
 
-[![Java CI](https://github.com/AFSALPC/migrationguard/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/AFSALPC/migrationguard/actions/workflows/ci.yml)
-[![Java 21](https://img.shields.io/badge/Java-21-25476a)](pom.xml)
-[![PostgreSQL 15–18](https://img.shields.io/badge/PostgreSQL-15--18-336791)](.github/workflows/ci.yml)
-[![Apache License 2.0](https://img.shields.io/badge/license-Apache--2.0-276749)](LICENSE)
+<p align="center">
+  <strong>Test your migrations before they reach production.</strong>
+</p>
+
+<p align="center">
+  <a href="https://github.com/AFSALPC/migrationguard/actions/workflows/ci.yml"><img src="https://github.com/AFSALPC/migrationguard/actions/workflows/ci.yml/badge.svg?branch=main" alt="Java CI on main"></a>
+  <a href="https://github.com/AFSALPC/migrationguard/releases/latest"><img src="https://img.shields.io/github/v/release/AFSALPC/migrationguard?color=2563EB" alt="Latest GitHub release"></a>
+  <a href="pom.xml"><img src="https://img.shields.io/badge/Java-21-2563EB" alt="Java 21"></a>
+  <a href="#compatibility"><img src="https://img.shields.io/badge/PostgreSQL-15--18-336791" alt="PostgreSQL 15–18"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-276749" alt="Apache License 2.0"></a>
+</p>
+
+<p align="center">
+  <a href="#quick-start">Quick&nbsp;Start</a> ·
+  <a href="#installation">Installation</a> ·
+  <a href="#documentation">Documentation</a> ·
+  <a href="examples/README.md">Examples</a> ·
+  <a href="https://github.com/AFSALPC/migrationguard/releases">Releases</a> ·
+  <a href="#contributing">Contributing</a>
+</p>
 
 Run a PostgreSQL migration against a fresh database before it reaches deployment. MigrationGuard starts a disposable Docker container, applies your baseline and ordered SQL files, and returns a CI-friendly exit code.
 
@@ -25,8 +43,6 @@ Migrations
 Summary: 3 total, 3 passed, 0 failed, 0 skipped (38 ms)
 Validation passed.
 ```
-
-[Quick start](#quick-start) · [CLI](#command-reference) · [Failures](#reproduce-a-failure) · [JSON](#json-reporting) · [CI/CD](#cicd-and-exit-codes)
 
 ## Quick start
 
@@ -251,7 +267,9 @@ Check `java -version`, `docker version` and the migration filenames first. On Wi
 
 ## Documentation
 
-[Getting started](docs/getting-started.md) · [CLI reference](docs/cli-reference.md) · [Configuration](docs/configuration.md) · [Verification history](docs/DEVELOPMENT_STATUS.md) · [Changelog](CHANGELOG.md)
+[Commands](#command-reference) · [Failure example](#reproduce-a-failure) · [JSON](#json-reporting) · [CI/CD](#cicd-and-exit-codes)
+
+[Getting started](docs/getting-started.md) · [CLI reference](docs/cli-reference.md) · [Configuration](docs/configuration.md) · [Verification history](docs/DEVELOPMENT_STATUS.md) · [Changelog](CHANGELOG.md) · [Branding](docs/BRANDING.md)
 
 ## Contributing
 
