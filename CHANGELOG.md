@@ -4,7 +4,9 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) an
 
 ## [Unreleased]
 
-## 0.1.0 (release candidate, unpublished)
+## [0.1.0](docs/releases/v0.1.0.md) — 2026-12-20
+
+Initial source-only release. Build the CLI locally with the Maven Wrapper.
 
 ### Added
 

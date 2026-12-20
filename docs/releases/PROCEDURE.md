@@ -1,4 +1,10 @@
-# Preparing approved v0.1.0 assets
+# Source release and internal packaging checks
+
+For v0.1.0, review the tracked files and both GitHub source archives against the verified main commit. Confirm the Apache license, Wrapper NOTICE, source attribution and absence of secrets or packaged dependencies. After approval and passing CI, create a new annotated tag at that commit and verify its remote target. Publish only the [release notes](v0.1.0.md) with GitHub's automatic source archives. Leave the uploaded asset list empty. Build the downloaded source using the [installation guide](../installation.md).
+
+## Separate binary rehearsal
+
+The following steps are for local verification only. No binary distribution is approved for this release.
 
 This procedure only builds local files. No publish trigger or write token is required. Stop until maintainers approve the merge, resolve the [distribution review](../THIRD_PARTY_NOTICES.md), and separately authorize and create the tag. Check the tag's provenance and obtain the approved full commit ID independently. Use a clean clone on Linux with JDK 21, Docker, Bash, jq, unzip and Python 3.10+. Check the matching commit's macOS build separately.
 

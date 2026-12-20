@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-Only the current development branch is maintained during the 0.1.0 snapshot phase. There are no published releases or supported historical versions.
+Report issues affecting the v0.1.0 source release or current main branch. Include the tag or commit and your build environment.
 
 ## Private disclosure
 

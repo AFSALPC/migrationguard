@@ -1,6 +1,6 @@
 # MigrationGuard development status
 
-**0.1.0** — Unpublished release candidate.
+**0.1.0** — Initial source-only release. Build from the tag using the [installation guide](installation.md).
 
 ## Candidate verification
 
@@ -76,11 +76,8 @@ The additional employee example raised SQLState `23514` for `employees_hours_per
 - Timeouts do not bound Docker image pulls or the entire process. See [configuration](configuration.md).
 - Shade reports overlapping manifests and FastDoubleParser metadata. The JAR embeds the repository license at `META-INF/LICENSE` and preserves separate copies of dependency notices at `META-INF/third-party/`. Both FastDoubleParser license entries are retained there. Review dependencies that do not supply license resources before redistribution.
 
-## Pending before release
+## Remaining work
 
-- [ ] Verify the exact release candidate on all four PostgreSQL majors. The [initial PR matrix](https://github.com/AFSALPC/migrationguard/actions/runs/50567983204) passed 70 tests per job.
-- [ ] Confirm the macOS build job and separately record any native Docker smoke test.
-- [ ] Review dependency notices, private disclosure channels and release packaging.
-- [ ] Obtain separate approval for merge, tag and publication. Follow the [release procedure](releases/PROCEDURE.md).
+Review binary redistribution terms before any separate binary release. Check the next Maven Dependabot run and record native macOS Docker results when available. See the [release procedure](releases/PROCEDURE.md).
 
 See [proposed issues](GITHUB_ISSUES.md) and the [roadmap](../ROADMAP.md) for subsequent work.

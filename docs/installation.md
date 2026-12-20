@@ -1,6 +1,6 @@
 # Installation
 
-Build from a checkout containing the source. No binary has been published yet.
+Version 0.1.0 ships as source code without prebuilt binaries.
 
 1. Install a [JDK 21](https://adoptium.net/temurin/releases/?version=21) for your platform. Select it in the shell used for the Maven Wrapper and the CLI.
 2. Install [Docker Desktop](https://docs.docker.com/desktop/) on Windows or macOS, or [Docker Engine](https://docs.docker.com/engine/install/) on Linux. Use Linux containers and start the daemon.
@@ -11,7 +11,10 @@ Build from a checkout containing the source. No binary has been published yet.
 ```sh
 git clone https://github.com/AFSALPC/migrationguard.git
 cd migrationguard
+git checkout v0.1.0
 ```
+
+If using a GitHub source archive, extract it and enter the extracted directory instead of running the Git commands. If the executable bit was lost, run `chmod +x mvnw bin/migrationguard` on Unix.
 
 Follow the build instructions for [PowerShell](#powershell) or [Linux and macOS](#linux-and-macos) before trying the optional launchers.
 

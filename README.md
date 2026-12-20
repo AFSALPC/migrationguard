@@ -32,11 +32,12 @@ Validation passed.
 
 Allow about five minutes with Java, Docker and cached dependencies ready. First downloads may take longer.
 
-Clone the default branch and run the build from the repository root.
+[v0.1.0](docs/releases/v0.1.0.md) is a source-only release. Prebuilt binaries are not included. Build from the tag or extract a GitHub source archive and skip the Git commands.
 
 ```sh
 git clone https://github.com/AFSALPC/migrationguard.git
 cd migrationguard
+git checkout v0.1.0
 ```
 
 Install a JDK 21 and Docker Engine or Docker Desktop in Linux container mode. Start Docker and confirm `docker version` lists a server. The Maven Wrapper downloads Maven and dependencies on first use. No local PostgreSQL installation is needed. See [installation](docs/installation.md) for setup details.
@@ -270,4 +271,4 @@ The [roadmap](ROADMAP.md) covers reporting, configuration, integration and CLI c
 
 ## License
 
-Maintained by [Afsal PC](https://github.com/AFSALPC). Licensed under the [Apache License 2.0](LICENSE). See [third-party notices](docs/THIRD_PARTY_NOTICES.md).
+Maintained by [Afsal PC](https://github.com/AFSALPC). Licensed under the [Apache License 2.0](LICENSE). See the [Maven Wrapper notice](NOTICE) and [third-party notices](docs/THIRD_PARTY_NOTICES.md).

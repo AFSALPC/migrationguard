@@ -1,4 +1,6 @@
-# Try MigrationGuard 0.1.0
+# Internal distribution ZIP walkthrough
+
+The official [v0.1.0 release](v0.1.0.md) contains source only. These instructions apply to a locally assembled test bundle.
 
 Verify the distribution ZIP against a trusted SHA256SUMS.txt before extraction. In PowerShell compare `(Get-FileHash .\migrationguard-0.1.0.zip -Algorithm SHA256).Hash` with the ZIP entry. On Linux use `sha256sum migrationguard-0.1.0.zip`. Extract into a new folder and open a terminal there. Use Java 21 and Docker with Linux containers. Check that Docker reports a server and JAVA_HOME points to Java 21 if set. The first validation pulls images. Only run trusted SQL.
 
