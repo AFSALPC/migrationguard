@@ -1,4 +1,5 @@
 *.java text eol=lf
+src/main/resources/META-INF/upstream/*.txt text eol=lf
 *.sql text eol=lf
 *.md text eol=lf
 *.yml text eol=lf

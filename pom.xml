@@ -4,7 +4,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>io.github.afsalpc</groupId>
     <artifactId>migrationguard</artifactId>
-    <version>0.1.0-SNAPSHOT</version>
+    <version>0.1.0</version>
     <name>MigrationGuard</name>
     <description>Validate SQL migrations in a disposable PostgreSQL container.</description>
     <url>https://github.com/AFSALPC/migrationguard</url>
@@ -87,6 +87,16 @@
             <resource>
                 <directory>src/main/resources</directory>
                 <filtering>true</filtering>
+                <includes><include>version.properties</include></includes>
+            </resource>
+            <resource>
+                <directory>src/main/resources</directory>
+                <excludes><exclude>version.properties</exclude></excludes>
+            </resource>
+            <resource>
+                <directory>docs</directory>
+                <targetPath>META-INF</targetPath>
+                <includes><include>THIRD_PARTY_NOTICES.md</include></includes>
             </resource>
         </resources>
         <plugins>
