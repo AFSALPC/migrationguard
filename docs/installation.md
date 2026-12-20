@@ -6,6 +6,15 @@ Build from a checkout containing the source. This snapshot has no published bina
 2. Install [Docker Desktop](https://docs.docker.com/desktop/) on Windows or macOS, or [Docker Engine](https://docs.docker.com/engine/install/) on Linux. Use Linux containers and start the daemon.
 3. Install [Git](https://git-scm.com/downloads) if you need to clone the repository. Run commands from its root.
 
+## Get the source
+
+```sh
+git clone https://github.com/AFSALPC/migrationguard.git
+cd migrationguard
+```
+
+Follow the build instructions for [PowerShell](#powershell) or [Linux and macOS](#linux-and-macos) before trying the optional launchers.
+
 ## Optional command launchers
 
 After packaging, run `.\bin\migrationguard.cmd --version` in PowerShell or `./bin/migrationguard --version` on Unix. The scripts locate the JAR relative to the checkout and keep your shell's working directory for migration and report paths. They prefer `JAVA_HOME` and fall back to `java` on `PATH`.

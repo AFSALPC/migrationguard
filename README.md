@@ -1,5 +1,7 @@
 # MigrationGuard
 
+[![Java CI](https://github.com/AFSALPC/migrationguard/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/AFSALPC/migrationguard/actions/workflows/ci.yml)
+
 [![Java 21](https://img.shields.io/badge/Java-21-25476a)](pom.xml)
 [![PostgreSQL 15–18](https://img.shields.io/badge/PostgreSQL-15--18-336791)](.github/workflows/ci.yml)
 [![Apache License 2.0](https://img.shields.io/badge/license-Apache--2.0-276749)](LICENSE)
@@ -27,10 +29,10 @@ A migration can have the correct name and checksum and still fail on a foreign k
 
 Allow about five minutes with Java, Docker and cached dependencies ready. First downloads may take longer.
 
-Use a checkout containing `pom.xml` and `mvnw`. If you already have the implementation, start at the build command. During review, clone the development branch shown below.
+Clone the default branch and run the build from the repository root.
 
 ```sh
-git clone --branch feature/project-initialization https://github.com/AFSALPC/migrationguard.git
+git clone https://github.com/AFSALPC/migrationguard.git
 cd migrationguard
 ```
 
@@ -181,7 +183,7 @@ Other SQL errors retain the server code and a generic explanation. See [PostgreS
 | 17 | 17.12 | Compatibility tests |
 | 18 | 18.7 | Compatibility tests |
 
-Patch versions can change with upstream Alpine tags. See [test scope and limitations](docs/DEVELOPMENT_STATUS.md).
+The [Ubuntu CI matrix](https://github.com/AFSALPC/migrationguard/actions/runs/50567983204) ran the full suite on 15.20, 16.16, 17.12 and 18.7. Patch versions can change with upstream Alpine tags. See [test scope and limitations](docs/DEVELOPMENT_STATUS.md).
 
 ## How it works
 

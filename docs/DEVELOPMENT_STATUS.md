@@ -1,6 +1,6 @@
 # MigrationGuard development status
 
-**0.1.0-SNAPSHOT** — Local MVP verification passed on Windows 11. No published release. Work remains on `feature/project-initialization`.
+**0.1.0-SNAPSHOT** — Development snapshot. No published release.
 
 ## Completed
 
@@ -53,7 +53,7 @@ The audit reran the full suite on PostgreSQL 16. Additional targeted Failsafe ru
 - [x] Confirm a failed deferred constraint rolls back all writes, preserves earlier commits and allows a later retry.
 - [x] Verify the executable, stdout, JSON file, fail-fast invocation and SHA-256 sidecar. PowerShell and Git Bash verified the same LF-terminated checksum.
 - [x] Prepare [draft notes and release checklist](releases/v0.1.0.md) and ten local issue proposals.
-- [ ] Verify a fresh remote checkout of the review branch. The initial `main` commit `dea4dc5` contains only the repository bootstrap files.
+- [x] Verify a clean remote checkout of the implementation, including successful and failing SQL examples.
 - [x] Query OSV for the 36 resolved Maven dependency coordinates. No matches were returned during pre-publication review. This check excludes build plugins, container images and components embedded in other libraries without separate Maven coordinates.
 - [x] Review direct and inherited POM license declarations. Runtime artifacts declare Apache-2.0, MIT and BSD-2-Clause terms, with additional license choices for JNA and Logback. Verify redistribution obligations for the final binary before release.
 
@@ -61,15 +61,15 @@ The additional employee example raised SQLState `23514` for `employees_hours_per
 
 ## Known limitations
 
-- Native Linux and macOS remain unverified. Git Bash runs on Windows.
+- Native macOS remains unverified. Linux packaging and CLI examples ran on Ubuntu CI.
 - Trusted, memory-sized SQL only. The transaction preflight is lexical and assumes standard-conforming strings. No client meta-commands or autocommit-only operations.
 - Timeouts do not bound Docker image pulls or the entire process. See [configuration](configuration.md).
 - Shade reports overlapping manifests and FastDoubleParser metadata. The JAR embeds the repository license at `META-INF/LICENSE` and preserves separate copies of dependency notices at `META-INF/third-party/`. Both FastDoubleParser license entries are retained there. Review dependencies that do not supply license resources before redistribution.
 
 ## Pending before release
 
-- [ ] Review the pull request and verify all hosted CI jobs on its latest commit.
-- [ ] Smoke-test native Linux and macOS.
+- [ ] Verify the exact release candidate on all four PostgreSQL majors. The [initial PR matrix](https://github.com/AFSALPC/migrationguard/actions/runs/50567983204) passed 70 tests per job.
+- [ ] Smoke-test native macOS.
 - [ ] Review dependency notices, private disclosure channels and release packaging.
 - [ ] Agree on the 0.1.0 release scope before tagging or publishing.
 
