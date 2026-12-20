@@ -1,0 +1,9 @@
+*.java text eol=lf
+*.sql text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.xml text eol=lf
+mvnw text eol=lf
+mvnw.cmd text eol=crlf
+bin/migrationguard text eol=lf
+bin/migrationguard.cmd text eol=crlf

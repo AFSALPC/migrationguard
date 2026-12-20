@@ -1,0 +1,28 @@
+name: Bug report
+description: Report a reproducible CLI or validation problem
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: Use synthetic SQL and remove credentials, private paths and sensitive identifiers. Follow SECURITY.md for vulnerabilities.
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Include MigrationGuard, Java, OS, Docker and PostgreSQL image versions.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Include the exact command and minimal baseline and migration files.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual results
+      description: Include exit codes, SQLState and sanitized output if available.
+    validations:
+      required: true
