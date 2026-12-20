@@ -1,6 +1,6 @@
 # Installation
 
-Build from a checkout containing the source. This snapshot has no published binary.
+Build from a checkout containing the source. No binary has been published yet.
 
 1. Install a [JDK 21](https://adoptium.net/temurin/releases/?version=21) for your platform. Select it in the shell used for the Maven Wrapper and the CLI.
 2. Install [Docker Desktop](https://docs.docker.com/desktop/) on Windows or macOS, or [Docker Engine](https://docs.docker.com/engine/install/) on Linux. Use Linux containers and start the daemon.
