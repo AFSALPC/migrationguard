@@ -23,6 +23,7 @@
 
     <properties>
         <maven.compiler.release>21</maven.compiler.release>
+        <project.build.outputTimestamp>2026-12-20T07:13:18Z</project.build.outputTimestamp>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <surefire.version>3.5.6</surefire.version>
         <mockito.version>5.25.0</mockito.version>
@@ -120,6 +121,31 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-jar-plugin</artifactId>
                 <version>3.5.0</version>
+                <configuration>
+                    <!-- Avoid platform-dependent generated pom.properties. -->
+                    <archive><addMavenDescriptor>false</addMavenDescriptor></archive>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.cyclonedx</groupId>
+                <artifactId>cyclonedx-maven-plugin</artifactId>
+                <version>2.9.3</version>
+                <configuration>
+                    <projectType>application</projectType>
+                    <schemaVersion>1.6</schemaVersion>
+                    <outputFormat>json</outputFormat>
+                    <outputName>migrationguard-${project.version}-sbom</outputName>
+                    <includeTestScope>false</includeTestScope>
+                    <includeProvidedScope>false</includeProvidedScope>
+                    <includeSystemScope>false</includeSystemScope>
+                    <includeBomSerialNumber>false</includeBomSerialNumber>
+                </configuration>
+                <executions>
+                    <execution>
+                        <phase>verify</phase>
+                        <goals><goal>makeBom</goal></goals>
+                    </execution>
+                </executions>
             </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>

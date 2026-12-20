@@ -77,6 +77,23 @@ jobs:
           java -jar target/migrationguard.jar validate --baseline examples/baseline/schema.sql --migrations examples/invalid-migrations/rollback --postgres-version ${{ matrix.postgres }} --format json > target/rollback.json || code=$?
           test "$code" -eq 1
           jq -e '.status == "FAILED" and .failed == 1 and .passed == 1 and .migrations[0].sqlState == "23502" and .migrations[1].status == "PASSED"' target/rollback.json
+      - name: Test extracted distribution and checksums
+        if: matrix.postgres == 16
+        run: |
+          python3 scripts/package_release.py
+          cd target/assets
+          sha256sum --check SHA256SUMS.txt
+          unzip -t migrationguard-0.1.0-notices.zip
+          dest="$RUNNER_TEMP/MigrationGuard candidate"
+          unzip -q migrationguard-0.1.0.zip -d "$dest"
+          cmp migrationguard-0.1.0.jar "$dest/lib/migrationguard-0.1.0.jar"
+          cd "$dest"
+          ./bin/migrationguard --version
+          ./bin/migrationguard validate --baseline examples/baseline/schema.sql --migrations examples/valid-migrations
+          code=0
+          ./bin/migrationguard validate --baseline examples/baseline/schema.sql --migrations examples/invalid-migrations/rollback --format json --output report.json || code=$?
+          test "$code" -eq 1
+          jq -e '.migrations[0].sqlState == "23502" and .migrations[1].status == "PASSED"' report.json
       - name: Generate and verify SHA-256
         if: matrix.postgres == 16
         working-directory: target
